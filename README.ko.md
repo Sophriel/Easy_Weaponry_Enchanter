@@ -1,12 +1,12 @@
 # Easy Weaponry Enchanter
 
-[![Unreal Engine](https://img.shields.io/badge/Unreal%20Engine-5.5-313131?style=flat&logo=unrealengine&logoColor=white)](https://www.unrealengine.com)
+[![Unreal Engine](https://img.shields.io/badge/Unreal%20Engine-5.9-313131?style=flat&logo=unrealengine&logoColor=white)](https://www.unrealengine.com)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-Integration-D97757?style=flat&logo=anthropic&logoColor=white)](https://www.anthropic.com/claude-code)
 [![License](https://img.shields.io/badge/License-Apache--2.0-green?style=flat)](LICENSE)
 
 [English](README.md) | **한국어**
 
-Unreal Engine 5.5용 C++ 플러그인
+Unreal Engine 5.9용 C++ 플러그인
 
 **Trigger → Condition → Function** 조합을 무기에 할당하는 GAS 기반 인챈트 시스템입니다.
 스킬 제작 도구가 아니라 **이벤트 조합기(event combinator)** 입니다.

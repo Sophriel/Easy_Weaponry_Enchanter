@@ -18,10 +18,10 @@ Claude Code는 `Bash(...)` / `PowerShell(...)` 규칙을 **명령 문자열 글�
 
 | 규칙 | 변경할 내용 |
 | :--- | :--- |
-| `Bash("C:\Program Files\Epic Games\UE_5.5\...\Build.bat" EWEEditor *)` | 내 엔진 설치 경로 |
-| `Bash("C:\Program Files\Epic Games\UE_5.5\...\Build.bat" EWE *)` | 내 엔진 설치 경로 |
-| `PowerShell(& "C:\Program Files\Epic Games\UE_5.5\...\Build.bat" *)` | 내 엔진 설치 경로 |
-| `Read(//c/Program Files/Epic Games/UE_5.5/**)` | 내 엔진 설치 경로 (POSIX 정규화 형식) |
+| `Bash("C:\Program Files\Epic Games\UE_5.9\...\Build.bat" EWEEditor *)` | 내 엔진 설치 경로 |
+| `Bash("C:\Program Files\Epic Games\UE_5.9\...\Build.bat" EWE *)` | 내 엔진 설치 경로 |
+| `PowerShell(& "C:\Program Files\Epic Games\UE_5.9\...\Build.bat" *)` | 내 엔진 설치 경로 |
+| `Read(//c/Program Files/Epic Games/UE_5.9/**)` | 내 엔진 설치 경로 (POSIX 정규화 형식) |
 
 `CLAUDE.md`의 "빌드 검증" 섹션에 있는 빌드 명령어도 함께 수정해야 합니다.
 
@@ -81,7 +81,7 @@ mcp__ide__getDiagnostics
 ### allow — 읽기
 
 ```
-Read(//c/Program Files/Epic Games/UE_5.5/**)   엔진 소스 및 헤더 (머신별 경로)
+Read(//c/Program Files/Epic Games/UE_5.9/**)   엔진 소스 및 헤더 (머신별 경로)
 Read(/Source/**)                                게임 모듈
 Read(/Plugins/**)                               EasyWeaponryEnchanter 플러그인
 Read(/Config/**)                                DefaultEngine.ini, DefaultGame.ini 등

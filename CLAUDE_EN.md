@@ -164,7 +164,7 @@ bug fix plans — goes in `.claude/plans/<YYMMDD>-<work-slug>/` without exceptio
 
 | Item | Detail |
 |------|--------|
-| Engine version | Unreal Engine 5.5 |
+| Engine version | Unreal Engine 5.9 |
 | Required plugins | `GameplayAbilities`, `EnhancedInput` |
 | Build target | `Win64`, `Editor`, `Development` |
 
@@ -174,7 +174,7 @@ After modifying a C++ file (.h or .cpp), run the build command below and
 confirm it succeeds before moving on to the next task.
 
 ```
-"`"C:\Program Files\Epic Games\UE_5.5\Engine\Build\BatchFiles\Build.bat`" EWEEditor Win64 Development `"c:\Users\nsa24\Desktop\Projects\Unreal Projects\EWE\EWE.uproject`" -WaitMutex"
+"`"C:\Program Files\Epic Games\UE_5.9\Engine\Build\BatchFiles\Build.bat`" EWEEditor Win64 Development `"c:\Users\nsa24\Desktop\Projects\Unreal Projects\EWE\EWE.uproject`" -WaitMutex"
 ```
 
 On build failure:

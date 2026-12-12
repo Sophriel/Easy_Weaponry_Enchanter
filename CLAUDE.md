@@ -166,7 +166,7 @@ Unreal Engine 5 C++ Plugin.
 
 | 항목 | 내용 |
 |------|------|
-| 엔진 버전 | Unreal Engine 5.5 |
+| 엔진 버전 | Unreal Engine 5.9 |
 | 필수 플러그인 | `GameplayAbilities`, `EnhancedInput`, `ModelViewViewModel` |
 | 빌드 타겟 | `Win64`, `Editor`, `Development` |
 
@@ -175,7 +175,7 @@ Unreal Engine 5 C++ Plugin.
 C++ 파일(.h 또는 .cpp)을 수정한 후, 다음 작업으로 넘어가기 전에 아래 빌드 명령어를 실행하고 성공 여부를 확인할 것.
 
 ```
-"`"C:\Program Files\Epic Games\UE_5.5\Engine\Build\BatchFiles\Build.bat`" EWEEditor Win64 Development `"c:\Users\nsa24\Desktop\Projects\Unreal Projects\EWE\EWE.uproject`" -WaitMutex"
+"`"C:\Program Files\Epic Games\UE_5.9\Engine\Build\BatchFiles\Build.bat`" EWEEditor Win64 Development `"c:\Users\nsa24\Desktop\Projects\Unreal Projects\EWE\EWE.uproject`" -WaitMutex"
 ```
 
 빌드 실패 시:
