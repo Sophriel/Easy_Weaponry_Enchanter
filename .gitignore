@@ -4,6 +4,7 @@
 *.clangd
 *.clang-format
 *.sln
+*.slnx
 *.code-workspace
 
 # User specific files
@@ -65,6 +66,7 @@ AGENTS.md
 *.xcodeproj
 *.xcworkspace
 *.sln
+*.slnx
 *.suo
 *.opensdf
 *.sdf
