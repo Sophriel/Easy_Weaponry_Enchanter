@@ -95,6 +95,7 @@ Unreal Engine 5 C++ Plugin.
 | 쿨타임, 레코딩, 두루마리, JSON Import/Export | `Documents/MDs/features/cooldown-recording.md` |
 | HUD, 인벤토리, 인챈터 UI | `Documents/MDs/features/ui.md` |
 | 코드 주석 **(C++ 작성·수정 시 반드시)** | `Documents/MDs/guides/code-comment-guide.md` |
+| PIE 테스트 **(Unreal MCP 로 PIE 실행 전 반드시)** | `Documents/MDs/guides/pie-test-guide.md` |
 | 커밋 **(커밋 시도 전 반드시)** | `Documents/MDs/guides/commit-guide.md` |
 
 ---

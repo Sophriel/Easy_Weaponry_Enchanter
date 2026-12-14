@@ -93,6 +93,7 @@ This project does not override the language at the project level.
 | Cooldown, Recording system, Scrolls, JSON Import/Export | `Documents/MDs/features/cooldown-recording.md` |
 | HUD, Inventory, Enchanter UI | `Documents/MDs/features/ui.md` |
 | Code comments **(required when writing or modifying C++)** | `Documents/MDs/guides/code-comment-guide.md` |
+| PIE testing **(read before running PIE through Unreal MCP)** | `Documents/MDs/guides/pie-test-guide.md` |
 | Committing **(read before any commit attempt)** | `Documents/MDs/guides/commit-guide.md` |
 
 ---
