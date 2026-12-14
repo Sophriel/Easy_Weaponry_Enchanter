@@ -1,7 +1,7 @@
 # Claude Code 설정 — EWE
 
 이 폴더는 EWE 프로젝트의 Claude Code 설정을 담는다. git으로 추적되어 팀 전체가
-동일한 설정을 공유한다. (예외: `plan-verify/` 는 로컬 전용 런타임 데이터로
+동일한 설정을 공유한다. (예외: `batches/`, `plans/`, `scratch/` 는 로컬 전용이라
 `.gitignore` 처리돼 있다)
 
 **첫 세션을 시작하기 전에 아래 경고와 [권한 및 경로 규칙](docs/permissions.md)을
@@ -27,7 +27,6 @@
 | :--- | :--- |
 | `README.md` (이 문서) | 폴더 구성, 줄바꿈 정책, 문서 색인 |
 | [`docs/permissions.md`](docs/permissions.md) | 경로 문법, 권한 규칙 구획별 설명, 제거된 규칙 이력 |
-| [`docs/plan-verify.md`](docs/plan-verify.md) | Plan Verifier — 플랜 검증 파이프라인 |
 
 - 문서는 **한국어로 작성**한다. 영문 문서는 유지하지 않는다
 - **문서를 추가·이동·삭제하면 위 표를 함께 갱신할 것**
@@ -39,23 +38,16 @@
 
 | 파일 | 추적 | 용도 |
 | :--- | :---: | :--- |
-| `settings.json` | O | 공유 프로젝트 설정. `PostToolUse` / `FileChanged` 훅을 담는다 |
+| `settings.json` | O | 공유 프로젝트 설정. `PostToolUse` 훅을 담는다 |
 | `settings.local.json` | O | 권한 규칙. "Yes, don't ask again" 선택 시 Claude Code가 자동으로 추가한다 |
 | `docs/` | O | 이 폴더의 설명 문서 |
-| `batches/` | O | 세션·서버 실행용 배치 스크립트 |
-| `agents/plan-verifier.md` | O | 플랜 검증 서브에이전트 정의 |
-| `commands/verify-plan.md` | O | 플랜 검증 수동 진입점 (`/verify-plan <경로>`) |
+| `batches/` | **X** | 세션·서버 실행용 배치 스크립트 |
 | `hooks/normalize-eol.ps1` | O | `Write` / `Edit` 직후 파일을 CRLF로 재작성 |
-| `hooks/on-plan-request.ps1` | O | `plan_request.md` 변경 감지 → 검증 요청 접수 |
 | `skills/` | O | 프로젝트 전용 스킬 |
-| `plan-verify/` | **X** | 검증 파이프라인 런타임 데이터 (기준 문서, 접수함, 상태, 로그) |
 
 > **참고:** JSON은 주석을 지원하지 않고 Claude Code는 JSONC도 받지 않는다.
 > 따라서 설정 파일은 엄격한 JSON을 유지해야 하며, 모든 설명은 이 문서들에
 > 대신 기록한다.
-
-관련 파일이 `.claude/` 밖에도 하나 있다. 저장소 루트의 `plan_request.md` 는
-Plan Verifier의 투입구다. → [docs/plan-verify.md](docs/plan-verify.md)
 
 ---
 
@@ -76,8 +68,6 @@ Plan Verifier의 투입구다. → [docs/plan-verify.md](docs/plan-verify.md)
 | `2 Launch Claude-Plan Verifier.bat` | `DEFAULT_DIR` — 저장소 루트. `ANTHROPIC_MODEL` — 사용하는 모델 이름 |
 
 `2 Launch Claude-Plan Verifier.bat` 는 인자로 프로젝트 경로를 받을 수도 있다(드래그 앤 드롭 포함). 인자 없이 더블클릭하면 `DEFAULT_DIR` 을 쓴다.
-
-Plan Verifier 세션이 무엇을 하는지는 [docs/plan-verify.md](docs/plan-verify.md) 참조.
 
 ---
 

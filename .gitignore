@@ -26,12 +26,6 @@ AGENTS.md
 .claude/debug/
 .claude/*.log
 
-# Plan verification hook output
-/.claude/plan-verify/
-
-# Plan verification request drop-in (watched by the hook)
-/plan_request.md
-
 # Compiled Object files
 *.slo
 *.lo
