@@ -39,5 +39,8 @@
     ]
   },
   "outputStyle": "Explanatory",
-  "prefersReducedMotion": false
+  "prefersReducedMotion": false,
+  "enabledMcpjsonServers": [
+    "unreal-mcp"
+  ]
 }
