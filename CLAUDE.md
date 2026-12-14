@@ -358,7 +358,7 @@ C++ 코드를 쓰거나 고칠 때 따른다:
 // ✅ "Add health recovery GE"
 
 핵심 규칙 (상세는 commit-guide.md):
-  - author/committer = Claude Opus 5 <noreply@anthropic.com>
+  - author/committer = <커밋을 수행한 세션의 모델명> <noreply@anthropic.com> (예: Claude Opus 5.5)
   - Co-Authored-By: Lee Jae Hyeong <nsa24604@naver.com>
   - 논리적 변경 1개 = 커밋 1개. 정규화와 기능 변경 혼합 금지
   - git push 금지 — 사용자가 직접 수행

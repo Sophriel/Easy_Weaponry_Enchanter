@@ -10,7 +10,7 @@
 | 항목 | 규칙 |
 |------|------|
 | 커밋 메시지 | **영어 전용 — 한글 절대 금지** |
-| 저자 (author/committer) | `Claude Opus 5 <noreply@anthropic.com>` |
+| 저자 (author/committer) | `<세션 모델명> <noreply@anthropic.com>` (예: `Claude Opus 5.5`) |
 | Co-Authored-By | `Lee Jae Hyeong <nsa24604@naver.com>` |
 | 분할 단위 | 논리적 변경 1개 = 커밋 1개 |
 | push | **절대 자동으로 하지 않음.** 사용자가 직접 수행 |
@@ -18,7 +18,7 @@
 `git push`는 `.claude/settings.local.json`에서 deny 규칙으로 차단되어 있다.
 우회하지 말 것.
 
-> 저자 이름은 커밋을 수행한 모델명을 포함한다 (`Claude Opus 5`).
+> 저자 이름은 커밋을 수행한 모델명을 포함한다 (예: `Claude Opus 5.5`).
 > 기존 이력의 `Co-Authored-By: Claude Opus 4.6` 표기와 같은 컨벤션이다.
 > 모델이 바뀌면 그 시점 모델명을 쓴다.
 
@@ -240,7 +240,9 @@ git reset --soft HEAD~1
 샌드박스에는 git identity가 설정되어 있지 않다. 매번 `-c`로 넘긴다.
 
 ```bash
-git -c user.name="Claude Opus 5" -c user.email="noreply@anthropic.com" \
+# Replace <model name> with this session's actual model name (e.g. Claude Opus 5.5) before running.
+# Git does not reject the placeholder: it silently records the author as "model name".
+git -c user.name="<model name>" -c user.email="noreply@anthropic.com" \
     commit <paths> -F <message-file>
 ```
 
@@ -257,7 +259,7 @@ git --no-optional-locks status --short
 
 확인 항목:
 
-- author / committer가 `Claude Opus 5 <noreply@anthropic.com>` 인가
+- author / committer가 `<세션 모델명> <noreply@anthropic.com>` 인가
 - trailer가 정상 인식되는가 (빈 줄 누락 시 인식 안 됨)
 - 의도하지 않은 파일이 딸려 들어가지 않았는가
 - 남은 변경이 그대로 보존되어 있는가
@@ -282,12 +284,14 @@ diff 검사(§1)를 통과했어도 커밋 방식을 잘못 골랐으면 실물�
 Cowork 환경에서 실패하기 쉽다. `commit-tree`로 재구성하고 ref를 직접 쓴다.
 
 ```bash
+# Replace <model name> with this session's actual model name (e.g. Claude Opus 5.5) before running.
+# Git does not reject the placeholder: it silently records the author as "model name".
 BASE=$(git --no-optional-locks rev-parse HEAD~2)
 T1=$(git --no-optional-locks rev-parse 'HEAD~1^{tree}')
 T2=$(git --no-optional-locks rev-parse 'HEAD^{tree}')
 
-export GIT_AUTHOR_NAME="Claude Opus 5" GIT_AUTHOR_EMAIL="noreply@anthropic.com"
-export GIT_COMMITTER_NAME="Claude Opus 5" GIT_COMMITTER_EMAIL="noreply@anthropic.com"
+export GIT_AUTHOR_NAME="<model name>" GIT_AUTHOR_EMAIL="noreply@anthropic.com"
+export GIT_COMMITTER_NAME="<model name>" GIT_COMMITTER_EMAIL="noreply@anthropic.com"
 
 C1=$(git commit-tree "$T1" -p "$BASE" < msg1.txt)
 C2=$(git commit-tree "$T2" -p "$C1"  < msg2.txt)

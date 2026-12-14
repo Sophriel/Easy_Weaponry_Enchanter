@@ -358,7 +358,7 @@ Commit messages must be written in English. Korean is strictly forbidden.
 // ✅ "Add health recovery GE"
 
 Key rules (see commit-guide.md for details):
-  - author/committer = Claude Opus 5 <noreply@anthropic.com>
+  - author/committer = <model name of the session making the commit> <noreply@anthropic.com> (e.g. Claude Opus 5.5)
   - Co-Authored-By: Lee Jae Hyeong <nsa24604@naver.com>
   - One logical change = one commit. Never mix normalization with features
   - Never run git push — the user does it manually
