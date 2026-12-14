@@ -35,7 +35,7 @@ Do not use this skill when:
 
 ## Core Philosophy: Zero Assumptions
 
-**CRITICAL**: Never make assumptions about the user's project. Every Unreal project is unique in structure, assets, and configuration. Always verify before suggesting code or assets.
+Verify project facts (asset names, paths, enabled plugins, existing helpers) before relying on them — every Unreal project differs in structure and configuration.
 
 ### UCLASS / USTRUCT File Creation Policy
 
@@ -58,7 +58,7 @@ If a new class is needed, **tell the user to create it from the editor** and des
 
 **Before calling any helper function, verify it is declared in the existing codebase.**
 
-Do not assume helper functions exist (e.g. `GetUIManager()`, `GetInventory()`). Always check first using Pre-Flight Step 4. If the function is not found, use the direct Unreal API instead of inventing the call.
+Do not assume helper functions exist (e.g. `GetUIManager()`, `GetInventory()`). Check first (Pre-Flight Discovery). If the function is not found, use the direct Unreal API instead of inventing the call.
 
 ```cpp
 // ✅ Confirmed declared in codebase — use it
@@ -90,75 +90,7 @@ Check CLAUDE.md for the project-specific build command.
 
 ## Pre-Flight Discovery Protocol
 
-When a user asks for Unreal Engine help, ALWAYS execute this discovery sequence FIRST:
-
-### 1. Locate the .uproject File
-
-```bash
-find . -maxdepth 2 -name "*.uproject" -type f
-```
-
-**If found**, extract:
-- Engine version from `"EngineAssociation"` field
-- Enabled plugins from `"Plugins"` array
-- Module dependencies from `"Modules"` array
-
-### 2. Map the Project Structure
-
-**Standard Unreal project layout**:
-```
-ProjectRoot/
-├── ProjectName.uproject
-├── Source/
-│   └── ProjectName/
-│       ├── Public/            ← Header files (.h)
-│       ├── Private/           ← Implementation files (.cpp)
-│       └── ProjectName.Build.cs
-├── Content/
-│   ├── Blueprints/
-│   ├── Input/                 ← Input Actions & Mapping Contexts
-│   ├── Characters/
-│   └── UI/
-├── Config/
-│   ├── DefaultEngine.ini
-│   ├── DefaultInput.ini
-│   └── DefaultGame.ini
-└── Plugins/
-```
-
-### 3. Discover Sources and Content Assets
-
-```bash
-# C++ source files
-view Source/*/Public
-view Source/*/Private
-find Source -name "*.h" -o -name "*.cpp" | head -20
-
-# Engine version & plugin check
-grep "EngineAssociation" *.uproject
-grep -i "GameplayAbilities" *.uproject
-
-# Content assets
-find Content -type f -name "*.uasset" | head -50
-find Content -type f -name "*IA_*" -o -name "*InputAction*"
-find Content -type f -name "*IMC_*" -o -name "*InputMappingContext*"
-find Content -type f -name "BP_*.uasset" | head -20
-
-# Config
-ls -la Config/
-```
-
-### 4. Understand Existing Code
-
-**Before suggesting ANY code**:
-- Read existing character/controller classes to understand patterns
-- Check what components are already added
-- Identify naming conventions (e.g., `IA_` prefix for Input Actions)
-- Look for existing helper classes or base classes
-
-```bash
-find Source -name "*Character.h" -o -name "*Character.cpp"
-```
+Before writing code, learn what you need from the project: the engine version and enabled plugins in the `.uproject`, the module layout under `Source/` and `Plugins/`, existing base classes, helper functions and naming conventions, and the exact names of any assets you reference — including Input Actions and Mapping Contexts (`.uasset` files are binary — locate them, don't read them).
 
 ---
 
@@ -178,7 +110,7 @@ find Source -name "*Character.h" -o -name "*Character.cpp"
 
 ## Naming Conventions
 
-Follow Epic Games' coding standard. Identify the project's existing convention first (Step 4).
+Follow Epic Games' coding standard. Identify the project's existing convention first (Pre-Flight Discovery).
 
 | Prefix | Type | Example |
 |--------|------|---------|
@@ -197,7 +129,7 @@ Follow Epic Games' coding standard. Identify the project's existing convention f
 
 > → Full reference: `references/enhanced_input.md`
 
-**NEVER assume input action names.** Always run discovery (Step 3) first.
+Don't assume input action names — find them in the project first (Pre-Flight Discovery).
 
 Key points:
 - Bind in `SetupPlayerInputComponent` using `UEnhancedInputComponent`
@@ -339,19 +271,6 @@ User asks for Unreal help
 ---
 
 ## Checklists
-
-### Pre-Code Checklist
-Before providing ANY code suggestion:
-
-- [ ] Found and read .uproject file
-- [ ] Identified engine version
-- [ ] Mapped Source/ directory structure
-- [ ] Discovered Content/ assets (especially for input/blueprints)
-- [ ] Read existing class files for patterns
-- [ ] Verified asset paths and names
-- [ ] Checked plugin availability
-- [ ] Searched documentation for uncertain APIs
-- [ ] Used project-specific naming conventions
 
 ### Pre-PR / Code Review Checklist
 Before finalizing any C++ code:

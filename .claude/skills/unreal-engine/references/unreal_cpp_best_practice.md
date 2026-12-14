@@ -216,7 +216,7 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnWeaponAcquiredEvent, UEWEWeaponDa
 
 ## 4. Naming Conventions
 
-Follow Epic Games' coding standard. Always identify the existing project convention first (Step 4 of Pre-Flight), then conform to it.
+Follow Epic Games' coding standard. Always identify the existing project convention first (Pre-Flight Discovery), then conform to it.
 
 | Prefix | Type | Example |
 |--------|------|---------|
